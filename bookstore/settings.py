@@ -27,7 +27,7 @@ SECRET_KEY = os.getenv("DJANGO_SECRET_KEY") or token_urlsafe(48)
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.getenv("DJANGO_DEBUG", "1") == "1"
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [host for host in os.getenv('BOOKSTORE_ALLOWED_HOSTS', '').split(',') if host]
 
 
 # Application definition
@@ -119,7 +119,8 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 
 # Email
@@ -143,3 +144,9 @@ if DEBUG and os.getenv('DJANGO_DEBUG_TOOLBAR') == '1':
     INSTALLED_APPS.append('debug_toolbar')
     MIDDLEWARE.insert(1, 'debug_toolbar.middleware.DebugToolbarMiddleware')
     INTERNAL_IPS = ['127.0.0.1', '::1']
+
+BOOKSTORE_REVISION = os.getenv('BOOKSTORE_REVISION', 'local')
+if os.getenv('BOOKSTORE_ALLOWED_HOSTS'):
+    SECRET_KEY = os.environ['DJANGO_SECRET_KEY']
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
