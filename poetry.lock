@@ -6,7 +6,7 @@ version = "3.14.0"
 description = "ASGI specs, helper code, and adapters"
 optional = false
 python-versions = ">=3.11"
-groups = ["main"]
+groups = ["main", "dev"]
 files = [
     {file = "asgiref-3.14.0-py3-none-any.whl", hash = "sha256:45b323f140cf35211151344b25541a7221a54ac103353dff0eb9ef3a70817bf9"},
     {file = "asgiref-3.14.0.tar.gz", hash = "sha256:3304fce373d20fcfe5aa986f489e93981e8ef83a002c6fa2525d7a549048f928"},
@@ -22,7 +22,7 @@ version = "6.1.4"
 description = "A high-level Python web framework that encourages rapid development and clean, pragmatic design."
 optional = false
 python-versions = ">=3.12"
-groups = ["main"]
+groups = ["main", "dev"]
 files = [
     {file = "django-6.1.4-py3-none-any.whl", hash = "sha256:941282c664a01ab88c5d895c53ddcd30bb171df880a8f21cae526823ee6ce57b"},
     {file = "django-6.1.4.tar.gz", hash = "sha256:15426d60693e8d1cdeb73cbbb776a2222a6953cf9e16de32e303bd9581e3cbef"},
@@ -36,6 +36,22 @@ tzdata = {version = "*", markers = "sys_platform == \"win32\""}
 [package.extras]
 argon2 = ["argon2-cffi (>=23.1.0)"]
 bcrypt = ["bcrypt (>=4.1.1)"]
+
+[[package]]
+name = "django-debug-toolbar"
+version = "9.0.0"
+description = "A configurable set of panels that display various debug information about the current request/response."
+optional = false
+python-versions = ">=3.10"
+groups = ["dev"]
+files = [
+    {file = "django_debug_toolbar-9.0.0-py3-none-any.whl", hash = "sha256:dd4c46764442f2f0f6df4cc82bd115c49f7c7b5fedbd3173d5cb65f5af34b0b7"},
+    {file = "django_debug_toolbar-9.0.0.tar.gz", hash = "sha256:d9a4cef937196542421425470d5b2c27227c0639f3820ce8e8823ce6884a3a40"},
+]
+
+[package.dependencies]
+django = ">=5.2"
+sqlparse = ">=0.2"
 
 [[package]]
 name = "djangorestframework"
@@ -58,7 +74,7 @@ version = "0.6.1"
 description = "A non-validating SQL parser."
 optional = false
 python-versions = ">=3.10"
-groups = ["main"]
+groups = ["main", "dev"]
 files = [
     {file = "sqlparse-0.6.1-py3-none-any.whl", hash = "sha256:3be5a72d04c873d690d7c6dedd33d6fae2ef82759881ceec02fc2efd0cba564f"},
     {file = "sqlparse-0.6.1.tar.gz", hash = "sha256:ca722573f848ff2d30e40ea30f53a104b7dea7635ea9285891263eb2c58fb6e7"},
@@ -74,7 +90,7 @@ version = "2026.6"
 description = "Provider of IANA time zone data"
 optional = false
 python-versions = ">=2"
-groups = ["main"]
+groups = ["main", "dev"]
 markers = "sys_platform == \"win32\""
 files = [
     {file = "tzdata-2026.6-py2.py3-none-any.whl", hash = "sha256:0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec"},
@@ -84,4 +100,4 @@ files = [
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.12,<3.14"
-content-hash = "310f8d49fbf8dece9860d810ec1c73f4853fde1933c01704ce9fcd9d15fb59c2"
+content-hash = "27b74ef9c8bc14a2e5a7a2f6852873bc8063c7862188f8bb7ba1d6d458b7393a"
