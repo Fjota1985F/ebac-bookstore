@@ -9,3 +9,5 @@ Para abrir a barra de depuração localmente, instale as dependências de desenv
 ## Entrega contínua
 
 A branch `DeployPA` executa os testes e solicita o deploy no PythonAnywhere com uma assinatura HMAC. A aplicação aceita somente revisões da branch e do repositório configurados, aplica migrações e verifica a revisão publicada em `/healthz/`. O token da conta PythonAnywhere é fornecido no ambiente do provedor. O GitHub Actions guarda somente a chave de assinatura específica da Bookstore.
+
+Aplicação publicada em [fjota.pythonanywhere.com](https://fjota.pythonanywhere.com/api/). A rota [de verificação](https://fjota.pythonanywhere.com/healthz/) informa a revisão que está em execução.
