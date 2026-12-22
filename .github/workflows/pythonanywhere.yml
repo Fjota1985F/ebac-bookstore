@@ -1,0 +1,23 @@
+name: Bookstore PythonAnywhere
+on:
+  push:
+    branches: [DeployPA]
+permissions:
+  contents: read
+concurrency:
+  group: bookstore-pythonanywhere
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-pa.txt
+      - run: python manage.py test
+      - name: Entregar a revisão validada
+        env:
+          BOOKSTORE_DEPLOY_KEY: ${{ secrets.BOOKSTORE_DEPLOY_KEY }}
+        run: python scripts/release_pa.py
