@@ -1,0 +1,18 @@
+services:
+  bookstore:
+    build: .
+    ports:
+      - '127.0.0.1:8000:8000'
+    networks:
+      - bookstore_net
+  smoke:
+    image: curlimages/curl:8.17.0
+    entrypoint: ["curl", "--fail", "--silent", "--show-error", "--retry", "12", "--retry-delay", "2", "--retry-all-errors"]
+    command: ["http://bookstore:8000/api/products/?format=json"]
+    depends_on:
+      - bookstore
+    networks:
+      - bookstore_net
+networks:
+  bookstore_net:
+    driver: bridge
