@@ -18,7 +18,7 @@ class ViewSetTests(APITestCase):
 
     def test_public_categories(self):
         path = '/api/categories/'
-        self.assertEqual(self.client.get(path).data[0]['name'], 'Aventura')
+        self.assertEqual(self.client.get(path).data['results'][0]['name'], 'Aventura')
         self.assertEqual(self.client.get(f'{path}{self.category.pk}/').status_code, 200)
         self.assertEqual(self.client.post(path, {'name': 'Ciência'}).status_code, 403)
 
@@ -34,7 +34,7 @@ class ViewSetTests(APITestCase):
 
     def test_product_list_detail_and_reader_permission(self):
         path = '/api/products/'
-        self.assertEqual(self.client.get(path).data[0]['title'], 'O mapa')
+        self.assertEqual(self.client.get(path).data['results'][0]['title'], 'O mapa')
         detail = f'{path}{self.product.pk}/'
         self.assertEqual(self.client.get(detail).data['category']['name'], 'Aventura')
         self.client.force_authenticate(self.reader)
@@ -63,7 +63,7 @@ class ViewSetTests(APITestCase):
     def test_order_crud_is_scoped_to_owner(self):
         self.client.force_authenticate(self.staff)
         path = '/api/orders/'
-        self.assertEqual([o['id'] for o in self.client.get(path).data], [self.order.pk])
+        self.assertEqual([o['id'] for o in self.client.get(path).data['results']], [self.order.pk])
         self.assertEqual(self.client.get(f'{path}{self.foreign_order.pk}/').status_code, 404)
         invalid = self.client.post(path, {'products': []}, format='json')
         self.assertEqual(invalid.status_code, 400)
@@ -77,3 +77,4 @@ class ViewSetTests(APITestCase):
         self.assertEqual(self.client.patch(detail, {'products': []}, format='json').status_code, 400)
         self.assertEqual(self.client.delete(detail).status_code, 204)
         self.assertEqual(self.client.get(detail).status_code, 404)
+

@@ -135,3 +135,10 @@ REST_FRAMEWORK = {
     'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
     'PAGE_SIZE': 5,
 }
+
+# Enable only for local development. The toolbar stays disabled for normal
+# deployments and automated tests.
+if DEBUG and os.getenv('DJANGO_DEBUG_TOOLBAR') == '1':
+    INSTALLED_APPS.append('debug_toolbar')
+    MIDDLEWARE.insert(1, 'debug_toolbar.middleware.DebugToolbarMiddleware')
+    INTERNAL_IPS = ['127.0.0.1', '::1']
