@@ -9,9 +9,6 @@ permissions:
 jobs:
   checks:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      packages: write
     steps:
       - uses: actions/checkout@v4
       - name: Verificar Docker
@@ -24,15 +21,15 @@ jobs:
           docker compose run --rm --no-deps smoke
       - name: Rodar testes Django no container
         run: docker compose exec -T bookstore python manage.py test
-      - name: Publicar imagem no GitHub Container Registry
-        if: github.event_name == 'push'
-        env:
-          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Exportar imagem testada
         run: |
-          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
-          image="ghcr.io/${GITHUB_REPOSITORY,,}:dockerci"
-          docker tag "$(docker compose images -q bookstore)" "$image"
-          docker push "$image"
+          docker tag "$(docker compose images -q bookstore)" bookstore:ebac
+          docker save bookstore:ebac | gzip > bookstore-ebac.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bookstore-docker
+          path: bookstore-ebac.tar.gz
+          retention-days: 30
       - name: Exibir logs
         if: failure()
         run: docker compose logs bookstore
